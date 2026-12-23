@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+faiss-cpu
+sentence-transformers
+langchain-community
+langchain-groq
+pypdf
+python-dotenv
+unstructured
+docx2txt
+openpyxl
+jq
+langchain-text-splitters

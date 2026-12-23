@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────
+   Design Tokens — Pastel Garden
+   ────────────────────────────────────────────────────────── */
+@theme {
+  --color-terracotta: #EA5D36;
+  --color-terracotta-light: #F37956;
+  --color-terracotta-dark: #D1451F;
+  --color-sand: #E4C7B4;
+  --color-sand-light: #F2DFD3;
+  --color-sand-dark: #C9A690;
+  --color-olive: #A5A396;
+  --color-olive-light: #B9B7AB;
+  --color-olive-dark: #89877A;
+  --color-charcoal: #4A4543;
+  --color-charcoal-light: #635E5B;
+  --color-charcoal-dark: #34302F;
+  --color-ivory: #F6EFE7;
+  --color-warm-white: #FDFBF8;
+  --color-ivory-dark: #E8E0D7;
+
+  --font-display: "Audiowide", "Arial", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+/* ──────────────────────────────────────────────────────────
+   Base Styles
+   ────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-charcoal);
+  background-color: var(--color-ivory);
+  line-height: 1.6;
+}
+
+::selection {
+  background-color: var(--color-sand);
+  color: var(--color-charcoal-dark);
+}
+
+/* ──────────────────────────────────────────────────────────
+   Scrollbar
+   ────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-olive);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-charcoal-light);
+}
+
+/* ──────────────────────────────────────────────────────────
+   Upload Progress Ring Animation
+   ────────────────────────────────────────────────────────── */
+@property --progress {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.upload-ring {
+  background: conic-gradient(var(--color-terracotta) var(--progress),
+      var(--color-ivory-dark) var(--progress));
+  transition: --progress 0.3s ease;
+}
+
+/* ──────────────────────────────────────────────────────────
+   Thinking Dots
+   ────────────────────────────────────────────────────────── */
+@keyframes thinking-pulse {
+
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.thinking-dot {
+  animation: thinking-pulse 1.4s ease-in-out infinite;
+}
+
+.thinking-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.thinking-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* ──────────────────────────────────────────────────────────
+   Focus Styles
+   ────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 2px;
+}
+
+/* ──────────────────────────────────────────────────────────
+   Reduced Motion
+   ────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

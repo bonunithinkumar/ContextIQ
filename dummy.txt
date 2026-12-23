@@ -1,0 +1,1 @@
+Incremental indexing is an amazing feature that allows appending data without rebuilding the entire RAG pipeline from scratch. It saves huge amounts of time and compute.

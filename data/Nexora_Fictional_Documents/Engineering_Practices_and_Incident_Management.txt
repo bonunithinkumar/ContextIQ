@@ -1,0 +1,63 @@
+# Nexora Technologies: Engineering Practices and Incident Standards (Fictional)
+
+**FICTIONAL DOCUMENT.** Nexora Technologies is an invented company. This is synthetic content and is not a GitLab policy or any real organisation's policy. Effective date (fictional): 1 April 2026.
+
+## 1. Scope
+
+These standards apply to all production software, infrastructure definitions and data pipelines maintained by Nexora engineering. Prototypes are exempt only while they handle no customer data and serve no customer traffic.
+
+## 2. Planning and design
+
+Work is tracked as issues with a problem statement, acceptance criteria and an owner. A design note is required for changes that introduce a new service, alter a public interface, change stored data formats or take more than two engineer-weeks. Reviewers have five working days to comment. The author records the decision and the rejected alternatives.
+
+## 3. Source control
+
+The main branch is protected and always deployable. Engineers work on short-lived branches and merge through a merge request. Branches should normally live for less than three days. Secrets are never committed. An exposed secret is revoked first and removed from history afterwards.
+
+## 4. Code review
+
+Every change needs approval from at least one engineer other than the author. Changes to authentication, payments, permissions or encryption also need a security reviewer. Authors keep merge requests small, ideally under 400 changed lines, and describe how the change was verified. Reviewers respond within one working day. Comments are marked as blocking or optional so that preferences do not delay delivery.
+
+## 5. Testing and quality
+
+The continuous integration pipeline runs formatting, static analysis, unit tests, integration tests and dependency scanning. A failing main branch takes priority over feature work. New code is expected to reach 80 percent line coverage, though coverage never replaces meaningful assertions. A test that fails intermittently is fixed or quarantined within two working days, with a named owner.
+
+## 6. Releases
+
+Services deploy through the automated pipeline; manual changes to production are prohibited outside a declared incident. Risky changes use feature flags and a staged rollout to 1, 10, 50 and 100 percent of traffic with health checks between stages. Every release has a documented rollback. Database changes are backward compatible for at least one release. Routine releases are not made after 15:00 local time on Fridays or the day before a company holiday.
+
+## 7. Reliability objectives
+
+Each customer-facing service publishes a service level objective. The default is 99.9 percent monthly availability, which allows about 43 minutes of unavailability in a 30-day month. When more than three quarters of this error budget is used, the team pauses non-essential releases and prioritises reliability.
+
+## 8. On-call
+
+Teams that own production services run a weekly rotation with a primary and a secondary engineer. The primary acknowledges urgent alerts within 10 minutes. Nobody is primary more than one week in four without their written agreement. On-call engineers receive USD 300 per primary week and USD 100 per secondary week, plus equivalent rest after night-time work.
+
+## 9. Incident management
+
+Any engineer may declare an incident. The incident commander coordinates, the operations lead makes changes and the communications lead updates stakeholders. For a major customer outage, updates are posted every 30 minutes. Restoring service comes before finding the root cause. A blameless review is published within five working days and records the timeline, impact, contributing factors and actions with owners.
+
+## 10. Technical debt and ownership
+
+Every service has one owning team, a runbook, a dependency list and an on-call route. Teams reserve about 20 percent of capacity for maintenance and debt. A service with no owner is escalated to the Director of Engineering and receives no new features until one is assigned. Retired services have their data, credentials, alerts and documentation removed or archived.
+
+## 11. Architecture and API standards
+
+Services communicate through documented interfaces and do not read one another's databases. Public interfaces are versioned. A breaking change needs a migration guide and at least 90 days of notice to consumers, except where a security risk requires faster action. Network calls have explicit timeouts. Retries use increasing delays and are limited, and operations that may be retried are designed to be idempotent.
+
+## 12. Observability
+
+Every production service emits structured logs, metrics for traffic, errors, latency and saturation, and request identifiers that can be followed across services. Logs never contain passwords, tokens or Restricted data. Each urgent alert links to a runbook describing the likely causes, the first checks and the escalation route. Alerts that repeatedly require no action are corrected or removed during the weekly operations review.
+
+## 13. Dependencies and vulnerabilities
+
+Dependencies are pinned and updated through reviewed merge requests. The owning team fixes critical vulnerabilities within seven days, high within 30 days and medium within 90 days, measured from discovery. When no fix exists, the team records compensating controls and a review date. A new open-source licence that is not on the approved list needs legal review before use.
+
+## 14. Documentation and onboarding
+
+Each repository explains its purpose, local setup, deployment, rollback and ownership. Documentation changes are reviewed with the code that makes them necessary. New engineers aim to merge a small change in their first week and join on-call only after at least six weeks, two shadow shifts and a walkthrough of the runbooks. A buddy supports each new engineer for the first 90 days.
+
+## 15. Use of AI coding assistants
+
+Only approved assistants may be connected to company repositories. The author of a change is responsible for all of it, including generated parts: they must understand it, test it and check it for insecure patterns and licence concerns. Generated code goes through the same review and pipeline as any other code. Automated agents may open merge requests but may not approve them or deploy to production.
